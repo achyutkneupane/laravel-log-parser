@@ -1,18 +1,23 @@
 {
     "name": "achyutn/laravel-log-parser",
-    "description": "A laravel package to parse monologs and convert it to DTO/array.",
+    "description": "A Laravel package to parse Monolog/Laravel logs into rows.",
     "type": "library",
     "license": "MIT",
     "prefer-stable": true,
-    "keywords": ["laravel", "log", "parser"],
+    "keywords": ["laravel", "log", "parser", "monolog", "php"],
     "autoload": {
         "psr-4": {
-            "Achyutn\\LaravelLogParser\\": "src/"
+            "AchyutN\\LaravelLogParser\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AchyutN\\LaravelLogParser\\Tests\\": "tests/"
         }
     },
     "authors": [
         {
-            "name": "achyutkneupane",
+            "name": "Achyut Neupane",
             "email": "achyutkneupane@gmail.com",
             "homepage": "https://achyut.com.np",
             "role": "Maintainer"
@@ -20,7 +25,8 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "php": ">=8.2"
+        "php": ">=8.2",
+        "laravel/framework": "^10.0|^11.0|^12.0|^13.0"
     },
     "config": {
         "sort-packages": true,
@@ -29,9 +35,28 @@
         }
     },
     "require-dev": {
-        "larastan/larastan": "^3.16",
+        "larastan/larastan": "^3.8",
         "laravel/pint": "^1.33",
+        "orchestra/testbench": "^10.9",
         "pestphp/pest": "^4.7",
+        "phpstan/phpstan": "^2.1",
         "rector/rector": "^2.9"
+    },
+    "scripts": {
+        "lint": [
+            "rector",
+            "pint",
+            "phpstan analyse --memory-limit=2G"
+        ],
+        "test:type-coverage": "pest",
+        "test:lint": [
+            "pint --test"
+        ],
+        "test:unit": "# pest --parallel --coverage --min=90",
+        "test": [
+            "@test:lint",
+            "@test:type-coverage",
+            "@test:unit"
+        ]
     }
 }
