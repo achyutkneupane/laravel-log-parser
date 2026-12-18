@@ -1,0 +1,37 @@
+{
+    "name": "achyutn/laravel-log-parser",
+    "description": "A laravel package to parse monologs and convert it to DTO/array.",
+    "type": "library",
+    "license": "MIT",
+    "prefer-stable": true,
+    "keywords": ["laravel", "log", "parser"],
+    "autoload": {
+        "psr-4": {
+            "Achyutn\\LaravelLogParser\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "achyutkneupane",
+            "email": "achyutkneupane@gmail.com",
+            "homepage": "https://achyut.com.np",
+            "role": "Maintainer"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=8.2"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.16",
+        "laravel/pint": "^1.33",
+        "pestphp/pest": "^4.7",
+        "rector/rector": "^2.9"
+    }
+}
