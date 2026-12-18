@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Achyutn\LaravelLogParser\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Enums\LogLevel;
 
 it('exposes all supported log levels as string values', function () {
     $values = array_map(fn (LogLevel $level): string => $level->value, LogLevel::cases());

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Achyutn\LaravelLogParser\Parsers;
+namespace AchyutN\LaravelLogParser\Parsers;
 
-use Achyutn\LaravelLogParser\Contracts\StackTraceParser;
-use Achyutn\LaravelLogParser\Support\Text;
+use AchyutN\LaravelLogParser\Contracts\StackTraceParser;
+use AchyutN\LaravelLogParser\Support\Text;
 
 /**
  * @phpstan-type StackTrace array{trace: string}

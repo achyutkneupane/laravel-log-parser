@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Achyutn\LaravelLogParser\Enums;
+namespace AchyutN\LaravelLogParser\Enums;
 
 enum LogLevel: string
 {

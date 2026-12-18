@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Achyutn\LaravelLogParser\Parsers\DefaultStackTraceParser;
+use AchyutN\LaravelLogParser\Parsers\DefaultStackTraceParser;
 
 it('detects stack traces by marker or frame', function () {
     $parser = new DefaultStackTraceParser;

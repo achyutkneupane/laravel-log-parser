@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Achyutn\LaravelLogParser\Enums\LogLevel;
-use Achyutn\LaravelLogParser\Parsers\DefaultMailParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Parsers\DefaultMailParser;
 
 it('detects full mail stacks', function () {
     $parser = new DefaultMailParser;
@@ -76,8 +76,10 @@ it('builds a mail log row', function () {
         ->and($row['mail']['plain'])->toContain('This is the body');
 });
 
-it('uses the configured timezone when formatting mail dates', function () {
-    $parser = new DefaultMailParser('Asia/Kathmandu');
+it('uses the configured Laravel timezone when formatting mail dates', function () {
+    config(['app.timezone' => 'Asia/Kathmandu']);
+
+    $parser = new DefaultMailParser;
 
     $raw = implode("\n", [
         'From: Achyut <achyut@example.com>',

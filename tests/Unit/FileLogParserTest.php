@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Achyutn\LaravelLogParser\Enums\LogLevel;
-use Achyutn\LaravelLogParser\Parsers\DefaultMailParser;
-use Achyutn\LaravelLogParser\Parsers\DefaultStackTraceParser;
-use Achyutn\LaravelLogParser\Parsers\FileLogParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Parsers\DefaultMailParser;
+use AchyutN\LaravelLogParser\Parsers\DefaultStackTraceParser;
+use AchyutN\LaravelLogParser\Parsers\FileLogParser;
 
 function fixturePath(string $file): string
 {
@@ -60,19 +60,21 @@ it('yields no rows for a nonexistent file', function () {
     expect($rows)->toBeEmpty();
 });
 
-it('shortens exception paths relative to the configured base path', function () {
+it('shortens exception paths relative to the Laravel base path', function () {
     $file = tempnam(sys_get_temp_dir(), 'log-parser-');
     expect($file)->toBeString();
 
+    $basePath = base_path();
+
     file_put_contents($file, implode("\n", [
-        '[2025-08-09 00:18:13] local.ERROR: Failure {"exception":"[object] (RuntimeException(code: 0): Boom at /app/src/File.php:42)',
+        "[2025-08-09 00:18:13] local.ERROR: Failure {\"exception\":\"[object] (RuntimeException(code: 0): Boom at {$basePath}/src/File.php:42)",
         '[stacktrace]',
         '#0 {main}',
         '"}',
     ]));
 
     try {
-        $parser = new FileLogParser(new DefaultMailParser, new DefaultStackTraceParser, '/app');
+        $parser = new FileLogParser;
         $rows = iterator_to_array($parser->parse($file, 'test.log'));
 
         expect($rows[0]['description'] ?? null)->toBe('src/File.php:42');

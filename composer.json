@@ -1,18 +1,23 @@
 {
     "name": "achyutn/laravel-log-parser",
-    "description": "A plain PHP package to parse Laravel/Monolog logs into rows.",
+    "description": "A Laravel package to parse Monolog/Laravel logs into rows.",
     "type": "library",
     "license": "MIT",
     "prefer-stable": true,
-    "keywords": ["php", "log", "parser", "monolog", "laravel"],
+    "keywords": ["laravel", "log", "parser", "monolog", "php"],
     "autoload": {
         "psr-4": {
-            "Achyutn\\LaravelLogParser\\": "src/"
+            "AchyutN\\LaravelLogParser\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AchyutN\\LaravelLogParser\\Tests\\": "tests/"
         }
     },
     "authors": [
         {
-            "name": "achyutkneupane",
+            "name": "Achyut Neupane",
             "email": "achyutkneupane@gmail.com",
             "homepage": "https://achyut.com.np",
             "role": "Maintainer"
@@ -20,7 +25,8 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "php": ">=8.2"
+        "php": ">=8.2",
+        "laravel/framework": "^10.0|^11.0|^12.0|^13.0"
     },
     "config": {
         "sort-packages": true,
@@ -29,7 +35,9 @@
         }
     },
     "require-dev": {
+        "larastan/larastan": "^3.8",
         "laravel/pint": "^1.33",
+        "orchestra/testbench": "^10.9",
         "pestphp/pest": "^4.7",
         "phpstan/phpstan": "^2.1",
         "rector/rector": "^2.9"

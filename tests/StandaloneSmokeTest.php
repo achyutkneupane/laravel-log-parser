@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Achyutn\LaravelLogParser\Enums\LogLevel;
-use Achyutn\LaravelLogParser\Parsers\FileLogParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Parsers\FileLogParser;
 
-it('parses logs with plain PHP construction and no framework container', function () {
+it('parses logs with default parser construction', function () {
     $parser = new FileLogParser;
     $rows = iterator_to_array($parser->parse(__DIR__.'/Fixtures/laravel.log', 'laravel.log'));
 
@@ -14,8 +14,10 @@ it('parses logs with plain PHP construction and no framework container', functio
         ->and($rows[0]['message'])->toBe('Sample log');
 });
 
-it('uses the default mail parser with a configured timezone', function () {
-    $parser = new FileLogParser(timezone: 'Asia/Kathmandu');
+it('uses the configured Laravel timezone with the default mail parser', function () {
+    config(['app.timezone' => 'Asia/Kathmandu']);
+
+    $parser = new FileLogParser;
     $rows = iterator_to_array($parser->parse(__DIR__.'/Fixtures/mail.log', 'mail.log'));
 
     expect($rows)->toHaveCount(1)

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Achyutn\LaravelLogParser\Contracts;
+namespace AchyutN\LaravelLogParser\Contracts;
 
 use Generator;
 

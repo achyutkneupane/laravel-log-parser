@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Achyutn\LaravelLogParser\Parsers;
+namespace AchyutN\LaravelLogParser\Parsers;
 
-use Achyutn\LaravelLogParser\Contracts\MailParser;
-use Achyutn\LaravelLogParser\Enums\LogLevel;
-use Achyutn\LaravelLogParser\Support\Text;
-use DateTimeImmutable;
-use DateTimeZone;
+use AchyutN\LaravelLogParser\Contracts\MailParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Support\Text;
+use Illuminate\Support\Carbon;
 
 /**
  * @phpstan-type LogRow array{
@@ -34,8 +33,6 @@ use DateTimeZone;
  */
 class DefaultMailParser implements MailParser
 {
-    public function __construct(private readonly ?string $timezone = null) {}
-
     /**
      * @param  array{date: string, env: string, message: string}  $mailLine
      * @return LogRow|null
@@ -223,9 +220,10 @@ class DefaultMailParser implements MailParser
 
     protected function formatMailDate(string $mailDate): string
     {
-        $date = new DateTimeImmutable($mailDate);
-        $timezone = new DateTimeZone($this->timezone ?? date_default_timezone_get());
+        $timezone = config('app.timezone');
 
-        return $date->setTimezone($timezone)->format('Y-m-d h:i:s A');
+        return Carbon::parse($mailDate)
+            ->setTimezone(is_string($timezone) ? $timezone : 'UTC')
+            ->format('Y-m-d h:i:s A');
     }
 }

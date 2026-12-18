@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Achyutn\LaravelLogParser\Parsers;
+namespace AchyutN\LaravelLogParser\Parsers;
 
-use Achyutn\LaravelLogParser\Contracts\LogParser;
-use Achyutn\LaravelLogParser\Contracts\MailParser;
-use Achyutn\LaravelLogParser\Contracts\StackTraceParser;
-use Achyutn\LaravelLogParser\Enums\LogLevel;
-use Achyutn\LaravelLogParser\Support\Text;
+use AchyutN\LaravelLogParser\Contracts\LogParser;
+use AchyutN\LaravelLogParser\Contracts\MailParser;
+use AchyutN\LaravelLogParser\Contracts\StackTraceParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Support\Text;
 use Generator;
+use Illuminate\Support\Str;
 
 /**
  * @phpstan-import-type LogRow from LogParser
@@ -23,10 +24,8 @@ class FileLogParser implements LogParser
     public function __construct(
         ?MailParser $mailParser = null,
         ?StackTraceParser $stackTraceParser = null,
-        private readonly ?string $basePath = null,
-        ?string $timezone = null,
     ) {
-        $this->mailParser = $mailParser ?? new DefaultMailParser($timezone);
+        $this->mailParser = $mailParser ?? new DefaultMailParser;
         $this->stackTraceParser = $stackTraceParser ?? new DefaultStackTraceParser;
     }
 
@@ -171,14 +170,6 @@ class FileLogParser implements LogParser
             return null;
         }
 
-        if ($this->basePath !== null) {
-            $prefix = rtrim($this->basePath, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
-            $position = mb_strpos($path, $prefix);
-            if ($position !== false) {
-                return mb_substr($path, $position + mb_strlen($prefix));
-            }
-        }
-
-        return $path;
+        return Str::after($path, base_path().DIRECTORY_SEPARATOR);
     }
 }

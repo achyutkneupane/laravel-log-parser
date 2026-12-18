@@ -1,6 +1,6 @@
 # achyutn/laravel-log-parser
 
-A plain PHP package that parses Laravel/Monolog log files into associative arrays. It has no runtime framework dependencies and can be used outside Laravel.
+A Laravel package that parses Monolog/Laravel log files into associative arrays.
 
 ## Why this package exists
 
@@ -9,6 +9,7 @@ A plain PHP package that parses Laravel/Monolog log files into associative array
 ## Requirements
 
 - PHP 8.2 or newer
+- Laravel 10 or newer
 
 ## Installation
 
@@ -21,11 +22,11 @@ composer require achyutn/laravel-log-parser
 ```php
 <?php
 
-use Achyutn\LaravelLogParser\Parsers\FileLogParser;
+use AchyutN\LaravelLogParser\Parsers\FileLogParser;
 
-$parser = new FileLogParser(basePath: '/path/to/your/app');
+$parser = new FileLogParser;
 
-foreach ($parser->parse('/path/to/your/app/storage/logs/laravel.log', 'laravel.log') as $row) {
+foreach ($parser->parse(storage_path('logs/laravel.log'), 'laravel.log') as $row) {
     echo $row['log_level']->value.': '.$row['message'].PHP_EOL;
 }
 ```
@@ -36,7 +37,7 @@ Each row contains:
 [
     'date' => string,
     'env' => string,
-    'log_level' => \Achyutn\LaravelLogParser\Enums\LogLevel,
+    'log_level' => \AchyutN\LaravelLogParser\Enums\LogLevel,
     'message' => string,
     'description' => ?string,
     'mail' => ?array,
@@ -49,20 +50,19 @@ Each row contains:
 
 ### Mail date timezone
 
-`DefaultMailParser` formats mail dates using the system timezone by default. Pass a timezone directly to `FileLogParser` and it will use it for the default mail parser:
+`DefaultMailParser` formats mail dates using Laravel's configured `app.timezone` (`config/app.php`). No parser-specific timezone setup is required; to override it at runtime:
 
 ```php
 <?php
 
-use Achyutn\LaravelLogParser\Parsers\FileLogParser;
+use AchyutN\LaravelLogParser\Parsers\FileLogParser;
 
-$parser = new FileLogParser(
-    timezone: 'Asia/Kathmandu',
-    basePath: '/path/to/your/app',
-);
+config(['app.timezone' => 'Asia/Kathmandu']);
+
+$parser = new FileLogParser;
 
 $rows = iterator_to_array(
-    $parser->parse('/path/to/your/app/storage/logs/mail.log', 'mail.log')
+    $parser->parse(storage_path('logs/mail.log'), 'mail.log')
 );
 
 foreach ($rows as $row) {
@@ -82,13 +82,13 @@ $parser = new FileLogParser($customMailParser, $customStackTraceParser);
 
 ### Contracts
 
-- `Achyutn\LaravelLogParser\Contracts\LogParser`
-- `Achyutn\LaravelLogParser\Contracts\MailParser`
-- `Achyutn\LaravelLogParser\Contracts\StackTraceParser`
+- `AchyutN\LaravelLogParser\Contracts\LogParser`
+- `AchyutN\LaravelLogParser\Contracts\MailParser`
+- `AchyutN\LaravelLogParser\Contracts\StackTraceParser`
 
 ### Log levels
 
-The parser package exposes a plain string-backed `Achyutn\LaravelLogParser\Enums\LogLevel` enum with `alert`, `critical`, `debug`, `emergency`, `error`, `info`, `notice`, `warning`, and `mail` cases.
+The parser package exposes a string-backed `AchyutN\LaravelLogParser\Enums\LogLevel` enum with `alert`, `critical`, `debug`, `emergency`, `error`, `info`, `notice`, `warning`, and `mail` cases.
 
 ## Testing
 

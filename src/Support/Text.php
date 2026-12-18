@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Achyutn\LaravelLogParser\Support;
+namespace AchyutN\LaravelLogParser\Support;
+
+use Illuminate\Support\Str;
 
 final class Text
 {
     public static function trim(string $value): string
     {
-        return preg_replace('/^[\p{Z}\s]+|[\p{Z}\s]+$/u', '', $value) ?? $value;
+        return Str::of($value)->trim()->toString();
     }
 }
