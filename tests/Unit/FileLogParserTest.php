@@ -82,3 +82,26 @@ it('shortens exception paths relative to the Laravel base path', function () {
         @unlink($file);
     }
 });
+
+it('shortens Windows-style exception paths', function () {
+    $file = tempnam(sys_get_temp_dir(), 'log-parser-');
+    expect($file)->toBeString();
+
+    $basePath = str_replace('/', '\\', base_path());
+
+    file_put_contents($file, implode("\n", [
+        "[2025-08-09 00:18:13] local.ERROR: Failure {\"exception\":\"[object] (RuntimeException(code: 0): Boom at {$basePath}\\src\\File.php:42)",
+        '[stacktrace]',
+        '#0 {main}',
+        '"}',
+    ]));
+
+    try {
+        $parser = new FileLogParser;
+        $rows = iterator_to_array($parser->parse($file, 'test.log'));
+
+        expect($rows[0]['description'] ?? null)->toBe('src/File.php:42');
+    } finally {
+        @unlink($file);
+    }
+});

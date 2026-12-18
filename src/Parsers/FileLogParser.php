@@ -129,7 +129,7 @@ class FileLogParser implements LogParser
 
             $jsonFirstLine = (string) strtok($json, "\n");
 
-            $regex = '/"exception":"\[object\] \(.*?\(code: \d+\): (?<real_msg>.*?) (?<loc>at\s\/.*?)\)$/s';
+            $regex = '~"exception":"\[object\] \(.*?\(code: \d+\): (?<real_msg>.*?) (?<loc>at\s(?:[A-Za-z]:)?[\\\\/].*?)\)$~s';
 
             if (preg_match($regex, $jsonFirstLine, $stackMatches)) {
                 $description = $this->shortenPath(Text::trim($stackMatches['loc']));
@@ -170,6 +170,9 @@ class FileLogParser implements LogParser
             return null;
         }
 
-        return Str::after($path, base_path().DIRECTORY_SEPARATOR);
+        $basePath = rtrim(str_replace('\\', '/', base_path()), '/');
+        $normalizedPath = str_replace('\\', '/', $path);
+
+        return Str::after($normalizedPath, $basePath.'/');
     }
 }
