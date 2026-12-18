@@ -17,7 +17,7 @@ try {
             earlyReturn: true,
         )
         ->withPhpSets(
-            php84: true,
+            php82: true,
         );
 } catch (Rector\Exception\Configuration\InvalidConfigurationException $e) {
     echo 'Rector configuration error: '.$e->getMessage().PHP_EOL;
