@@ -1,10 +1,10 @@
 {
     "name": "achyutn/laravel-log-parser",
-    "description": "A laravel package to parse monologs and convert it to DTO/array.",
+    "description": "A plain PHP package to parse Laravel/Monolog logs into rows.",
     "type": "library",
     "license": "MIT",
     "prefer-stable": true,
-    "keywords": ["laravel", "log", "parser"],
+    "keywords": ["php", "log", "parser", "monolog", "laravel"],
     "autoload": {
         "psr-4": {
             "Achyutn\\LaravelLogParser\\": "src/"
