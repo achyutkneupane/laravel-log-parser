@@ -2,6 +2,10 @@
 
 A plain PHP package that parses Laravel/Monolog log files into associative arrays. It has no runtime framework dependencies and can be used outside Laravel.
 
+## Why this package exists
+
+[filament-log-viewer](https://github.com/achyutkneupane/filament-log-viewer) supports three versions of Filament. v1 has no updates nowadays, and maintaining those branches is hectic. Changing logic in the parser previously resulted in multiple rollouts. The parser is therefore separated into this package, and filament-log-viewer is now coupled to the parser package.
+
 ## Requirements
 
 - PHP 8.2 or newer
