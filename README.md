@@ -55,10 +55,33 @@ Each row contains:
 
 ### Mail date timezone
 
-`DefaultMailParser` formats mail dates using the system timezone by default. Pass a timezone explicitly if needed:
+`DefaultMailParser` formats mail dates using the system timezone by default. Pass a timezone explicitly when constructing the parser and use it through `FileLogParser`:
 
 ```php
+<?php
+
+use Achyutn\LaravelLogParser\Parsers\DefaultMailParser;
+use Achyutn\LaravelLogParser\Parsers\DefaultStackTraceParser;
+use Achyutn\LaravelLogParser\Parsers\FileLogParser;
+
 $mailParser = new DefaultMailParser('Asia/Kathmandu');
+
+$parser = new FileLogParser(
+    $mailParser,
+    new DefaultStackTraceParser(),
+);
+
+$rows = iterator_to_array(
+    $parser->parse('/path/to/logs/mail.log', 'mail.log')
+);
+
+foreach ($rows as $row) {
+    $sentDate = $row['mail']['sent_date'] ?? null;
+
+    if ($sentDate !== null) {
+        echo $sentDate.PHP_EOL;
+    }
+}
 ```
 
 ### Contracts
