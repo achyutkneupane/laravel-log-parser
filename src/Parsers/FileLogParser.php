@@ -16,11 +16,19 @@ use Generator;
  */
 class FileLogParser implements LogParser
 {
+    private readonly MailParser $mailParser;
+
+    private readonly StackTraceParser $stackTraceParser;
+
     public function __construct(
-        private readonly MailParser $mailParser,
-        private readonly StackTraceParser $stackTraceParser,
+        ?MailParser $mailParser = null,
+        ?StackTraceParser $stackTraceParser = null,
         private readonly ?string $basePath = null,
-    ) {}
+        ?string $timezone = null,
+    ) {
+        $this->mailParser = $mailParser ?? new DefaultMailParser($timezone);
+        $this->stackTraceParser = $stackTraceParser ?? new DefaultStackTraceParser;
+    }
 
     /**
      * @return Generator<int, LogRow>

@@ -21,15 +21,9 @@ composer require achyutn/laravel-log-parser
 ```php
 <?php
 
-use Achyutn\LaravelLogParser\Parsers\DefaultMailParser;
-use Achyutn\LaravelLogParser\Parsers\DefaultStackTraceParser;
 use Achyutn\LaravelLogParser\Parsers\FileLogParser;
 
-$parser = new FileLogParser(
-    new DefaultMailParser(),
-    new DefaultStackTraceParser(),
-    basePath: '/path/to/your/app',
-);
+$parser = new FileLogParser(basePath: '/path/to/your/app');
 
 foreach ($parser->parse('/path/to/your/app/storage/logs/laravel.log', 'laravel.log') as $row) {
     echo $row['log_level']->value.': '.$row['message'].PHP_EOL;
@@ -55,24 +49,20 @@ Each row contains:
 
 ### Mail date timezone
 
-`DefaultMailParser` formats mail dates using the system timezone by default. Pass a timezone explicitly when constructing the parser and use it through `FileLogParser`:
+`DefaultMailParser` formats mail dates using the system timezone by default. Pass a timezone directly to `FileLogParser` and it will use it for the default mail parser:
 
 ```php
 <?php
 
-use Achyutn\LaravelLogParser\Parsers\DefaultMailParser;
-use Achyutn\LaravelLogParser\Parsers\DefaultStackTraceParser;
 use Achyutn\LaravelLogParser\Parsers\FileLogParser;
 
-$mailParser = new DefaultMailParser('Asia/Kathmandu');
-
 $parser = new FileLogParser(
-    $mailParser,
-    new DefaultStackTraceParser(),
+    timezone: 'Asia/Kathmandu',
+    basePath: '/path/to/your/app',
 );
 
 $rows = iterator_to_array(
-    $parser->parse('/path/to/logs/mail.log', 'mail.log')
+    $parser->parse('/path/to/your/app/storage/logs/mail.log', 'mail.log')
 );
 
 foreach ($rows as $row) {
@@ -82,6 +72,12 @@ foreach ($rows as $row) {
         echo $sentDate.PHP_EOL;
     }
 }
+```
+
+For custom mail or stack-trace parsers, pass them as the first two constructor arguments:
+
+```php
+$parser = new FileLogParser($customMailParser, $customStackTraceParser);
 ```
 
 ### Contracts
