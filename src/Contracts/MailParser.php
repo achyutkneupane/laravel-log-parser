@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace Achyutn\LaravelLogParser\Contracts;
 
-use Achyutn\LaravelLogParser\Enums\LogLevel;
-
 /**
  * @phpstan-type LogRow array{
  *     date: string,
  *     env: string,
- *     log_level: LogLevel,
+ *     log_level: \BackedEnum,
  *     message: string,
  *     description: string|null,
  *     mail: array{plain: string, html: string, sender: array{name: string, email: string}|null, receiver: array{name: string, email: string}|null, subject: string, sent_date: string}|null,

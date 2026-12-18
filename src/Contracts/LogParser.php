@@ -10,7 +10,7 @@ use Generator;
  * @phpstan-type LogRow array{
  *     date: string,
  *     env: string,
- *     log_level: \Achyutn\LaravelLogParser\Enums\LogLevel,
+ *     log_level: \BackedEnum,
  *     message: string,
  *     description: string|null,
  *     mail: array{plain: string, html: string, sender: array{name: string, email: string}|null, receiver: array{name: string, email: string}|null, subject: string, sent_date: string}|null,
